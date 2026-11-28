@@ -1,4 +1,4 @@
-<upstream>2.7.2</upstream>
+<upstream>2.7.3</upstream>
 
 OpenBao is an open source identity-based secrets and encryption management
 system, a community-driven fork of HashiCorp Vault stewarded by the Linux

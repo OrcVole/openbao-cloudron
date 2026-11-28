@@ -1,3 +1,17 @@
+[1.1.3]
+
+- OpenBao 2.7.2 to 2.7.3, a security release (all in upstream PR #4550).
+- **Action may be needed (GHSA-fgmw-h9wp-wc7g).** 2.7.3 adds a per-mount setting, `case_sensitive_alias`, for auth
+  methods whose user or group names differ by letter case. **It is off by default**, for existing and for new mounts.
+  Upstream's release note says new mounts are case-sensitive by default; on 2.7.3 they are not, and upstream's own
+  command help says the default changes in 2.8.0. To turn it on for a mount:
+  `bao auth tune -case-sensitive-alias=true <path>/`. Check first how your identity provider treats letter case.
+- For requests forwarded from a standby node, client certificate headers, the disabled unauthenticated rekey and
+  root-generation endpoints, and the request size and duration limits are enforced again (GHSA-h8fh-pmch-cjww). This
+  package runs a single node.
+- Bug fixes include raft snapshot save and restore through a redirect, lease revocation in child namespaces,
+  single-use control group wrapping tokens and `max_versions` precedence in KV. The bundled plugins are unchanged.
+
 [1.1.2]
 
 - Bundled plugins updated, one version each: **auth-ldap v0.2.0 and auth-radius v0.2.0** (path canonicalisation in their user and group
